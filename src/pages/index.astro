@@ -6,7 +6,11 @@ const topics = [...new Set(posts.map((p) => p.data.topic))];
 
 // Put your photos in public/photos/, then write their paths here, e.g. '/photos/ronin.jpg'.
 // An empty string shows a plain blue block.
-const photos = { wide: '', small: '', tall: '' };
+const photos = { wide: '/photos/tvs-ronin-Crop.jpeg', small: '/photos/orin-nano.jpeg', tall: '/photos/sultan-tall.JPG' };
+const groups = [
+  { id: 'projects', heading: 'Projects', items: posts.filter((p) => p.data.section === 'project') },
+  { id: 'side-projects', heading: 'Side projects', items: posts.filter((p) => p.data.section === 'side-project') },
+];
 ---
 <Base>
 <main>
@@ -14,7 +18,7 @@ const photos = { wide: '', small: '', tall: '' };
     <div class="title">
       <h1>Small models, <span>real machines.</span></h1>
       <p class="ja" lang="ja">小さなモデル、本物の機械。</p>
-      <p>I'm Sultan, a computer science graduate in Indonesia working on AI that runs on real hardware.</p>
+      <p>I'm Sultan, a computer science graduate in AMIKOM Yogyakarta University, working on AI that runs on real hardware.</p>
     </div>
     <div class="tile wide">{photos.wide && <img src={photos.wide} alt="" />}</div>
     <div class="tile small">{photos.small && <img src={photos.small} alt="" />}</div>
@@ -36,18 +40,23 @@ const photos = { wide: '', small: '', tall: '' };
   {posts.some((p) => p.data.sample) && <p class="note">Some posts are sample drafts, waiting to be rewritten in my own words.</p>}
 </section>
 
-<section class="block wrap" id="projects">
-  <h2>Projects</h2>
-  <div class="projects">
-    <div><h3>Pruning small language models for the edge</h3><p>A study of pruning methods on the NVIDIA Jetson Orin Nano 8GB.</p><p class="note">Paper in progress</p></div>
-    <div><h3>Emergency siren detection</h3><p>Recognising sirens from microphone input and testing the use case in simulation, with direction estimation planned.</p><p class="note">Experiment</p></div>
-    <div><h3>Valheim server and Discord bot</h3><p>A dedicated game server on Ubuntu, with a custom bot that monitors it from Discord.</p><p class="note">Self-hosted</p></div>
-  </div>
-</section>
+{groups.map((g) => g.items.length > 0 && (
+  <section class="block wrap" id={g.id}>
+    <h2>{g.heading}</h2>
+    <div class="projects">
+      {g.items.map((p) => (
+        <div>
+          <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
+          <p>{p.data.summary}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+))}
 
 <section class="block wrap" id="about">
   <h2>About</h2>
-  <p style="max-width:36em">I like AI research that touches the physical world, especially robotics and vehicles. I'm studying Japanese and hope to do a master's degree in Japan. Away from the desk it's coffee, anime, tabletop games, cosplay and a TVS Ronin.</p>
+  <p style="max-width:36em">I like AI research that touches the physical world, especially real world AI application and vehicles. I'm studying Japanese and hope to do a master's degree in Japan. Away from the desk it's coffee, anime, tabletop games, cosplay and a Automotive!</p>
 </section>
 </main>
 </Base>

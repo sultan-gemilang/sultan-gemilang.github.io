@@ -10,6 +10,7 @@ const posts = defineCollection({
     summary: z.string(),
     date: z.coerce.date(),
     sample: z.boolean().default(false),
+    section: z.enum(['project', 'side-project']).optional(),
   }),
 });
 

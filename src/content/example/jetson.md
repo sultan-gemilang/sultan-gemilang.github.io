@@ -4,6 +4,7 @@ topic: "Edge AI"
 summary: "What fits in shared memory, and what to hold still while you measure."
 date: 2026-12-31
 sample: true
+section: project
 ---
 
 On a Jetson Orin Nano, the CPU and GPU share the same 8 GB. The model does not get all of it. The operating system, the runtime, the weights and the key-value cache all draw from one pool.
