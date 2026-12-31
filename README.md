@@ -33,3 +33,10 @@ Needs Node.js 24. Run `npm install` once, then `npm run dev` and open the addres
 
 ## Add photos
 Copy them into `public/photos/`, then set their paths in the `photos` line near the top of `src/pages/index.astro`. Keep each file under about 500 KB and hide number plates.
+
+## Add a picture to a post
+Put it in `src/content/posts/images/`, then write this on its own line in the post:
+
+    ![A short description of the picture](./images/my-photo.jpg)
+
+Remove location data from photos before you commit them.
