@@ -40,6 +40,8 @@ h2{font-size:1.7rem;margin:0 0 16px}
 .projects div{border-top:1px solid var(--ink);padding-top:12px}
 .projects h3{margin:0 0 4px;font-size:1.2rem}.projects p{margin:0 0 6px}
 article.wrap{max-width:740px;padding-top:32px}
+article p,article li{font-size:1.2rem}
+article p.note{font-size:1rem}
 article h1{font-size:clamp(1.9rem,5vw,2.7rem);margin:24px 0 8px}
 article h2,article h3{font-size:1.3rem;margin:32px 0 4px}
 article pre{overflow-x:auto;padding:16px}article img{max-width:100%;height:auto}
@@ -51,3 +53,12 @@ footer .swatches{display:flex;gap:9px}footer .swatches i{width:17px;height:17px;
 .tile.wide{grid-column:1/3;grid-row:auto;height:170px}.tile.small{grid-column:1;grid-row:auto;height:150px}.tile.tall{grid-column:2;grid-row:auto;min-height:150px;height:150px}
 .posts a{grid-template-columns:minmax(0,1fr)}.posts small{padding-top:18px}.posts a>span{padding-top:2px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (max-width:699px){
+  .tile.wide,.tile.small,.tile.tall{grid-column:1/-1;height:auto;min-height:0;aspect-ratio:3/2}
+  .tile.tall{aspect-ratio:4/5}
+}
+footer .wrap{flex-wrap:wrap}
+footer .contacts{display:flex;gap:20px}
+iframe.video,iframe.pdf{width:100%;border:0}
+iframe.video{aspect-ratio:16/9}
+iframe.pdf{height:75vh}

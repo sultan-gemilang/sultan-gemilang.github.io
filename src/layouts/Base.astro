@@ -21,7 +21,17 @@ const { title = "Sultan's Blog", description = 'Writing and projects on edge AI 
     <button id="theme" type="button">Dark mode</button>
   </header>
   <slot />
-  <footer><div class="wrap"><span>Written by Sultan in Indonesia.</span><span class="swatches" aria-hidden="true"><i></i><i></i><i></i></span></div></footer>
+  <footer>
+  <div class="wrap">
+    <span>Written by Sultan in Indonesia.</span>
+    <nav class="contacts" aria-label="Contact">
+      <a href="https://github.com/YOUR-USERNAME">GitHub</a>
+      <a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a>
+      <a href="mailto:you@example.com">Email</a>
+    </nav>
+    <span class="swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+</footer>
   <script>
     const root = document.documentElement, btn = document.getElementById('theme');
     const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
