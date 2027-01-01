@@ -21,7 +21,7 @@ I don't really have a plan in new year eve, so I took my motorcycle for a night 
 
 ![Chiken Katsudon](./images/newyear-food.jpeg)
 
-*Chiken katsu with egg topping*
+⬆️ *Chiken katsu with egg topping*
 
 That's todays update, I'll make a new post in a couple of days (or weeks) showcasing my previous project and adventures.
 
