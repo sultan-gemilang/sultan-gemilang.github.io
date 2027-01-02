@@ -62,3 +62,4 @@ footer .contacts{display:flex;gap:20px}
 iframe.video,iframe.pdf{width:100%;border:0}
 iframe.video{aspect-ratio:16/9}
 iframe.pdf{height:75vh}
+iframe.map{width:100%;height:auto;aspect-ratio:4/3;border:0}
